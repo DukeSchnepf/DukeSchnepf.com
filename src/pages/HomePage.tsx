@@ -17,10 +17,7 @@ export function HomePage({ showContent = true }: HomePageProps) {
 
   return (
     <>
-      <SEO
-        title="Home"
-        description="Portfolio of a full stack developer showcasing projects and skills"
-      />
+      <SEO />
 
 
 

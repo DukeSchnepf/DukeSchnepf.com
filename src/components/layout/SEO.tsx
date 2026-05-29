@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { siteConfig } from '@/config/site.config'
 
 interface SEOProps {
   title?: string
@@ -7,67 +8,38 @@ interface SEOProps {
   image?: string
 }
 
+type MetaAttr = 'name' | 'property'
+
+function upsertMeta(attr: MetaAttr, key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(attr, key)
+    document.head.appendChild(el)
+  }
+  el.setAttribute('content', content)
+}
+
 export function SEO({ title, description, url, image }: SEOProps) {
   useEffect(() => {
-    document.title = title ? `${title} | Portfolio` : 'Portfolio'
+    const fullTitle = title
+      ? `${title} | ${siteConfig.name}`
+      : `${siteConfig.name} — ${siteConfig.title}`
+    const desc = description ?? siteConfig.description
+    const canonical = url ?? siteConfig.url
+    const ogImage = image ?? `${siteConfig.url}/images/profile.png`
 
-    // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]')
-    if (metaDescription) {
-      metaDescription.setAttribute('content', description || '')
-    } else {
-      const meta = document.createElement('meta')
-      meta.name = 'description'
-      meta.content = description || ''
-      document.head.appendChild(meta)
-    }
+    document.title = fullTitle
 
-    // Update Open Graph tags
-    const ogTitle = document.querySelector('meta[property="og:title"]')
-    if (ogTitle) {
-      ogTitle.setAttribute('content', title || 'Portfolio')
-    } else {
-      const meta = document.createElement('meta')
-      meta.setAttribute('property', 'og:title')
-      meta.content = title || 'Portfolio'
-      document.head.appendChild(meta)
-    }
-
-    const ogDescription = document.querySelector('meta[property="og:description"]')
-    if (ogDescription) {
-      ogDescription.setAttribute('content', description || '')
-    } else {
-      const meta = document.createElement('meta')
-      meta.setAttribute('property', 'og:description')
-      meta.content = description || ''
-      document.head.appendChild(meta)
-    }
-
-    if (url) {
-      const ogUrl = document.querySelector('meta[property="og:url"]')
-      if (ogUrl) {
-        ogUrl.setAttribute('content', url)
-      } else {
-        const meta = document.createElement('meta')
-        meta.setAttribute('property', 'og:url')
-        meta.content = url
-        document.head.appendChild(meta)
-      }
-    }
-
-    if (image) {
-      const ogImage = document.querySelector('meta[property="og:image"]')
-      if (ogImage) {
-        ogImage.setAttribute('content', image)
-      } else {
-        const meta = document.createElement('meta')
-        meta.setAttribute('property', 'og:image')
-        meta.content = image
-        document.head.appendChild(meta)
-      }
-    }
+    upsertMeta('name', 'description', desc)
+    upsertMeta('property', 'og:title', fullTitle)
+    upsertMeta('property', 'og:description', desc)
+    upsertMeta('property', 'og:url', canonical)
+    upsertMeta('property', 'og:image', ogImage)
+    upsertMeta('name', 'twitter:title', fullTitle)
+    upsertMeta('name', 'twitter:description', desc)
+    upsertMeta('name', 'twitter:image', ogImage)
   }, [title, description, url, image])
 
   return null
 }
-
