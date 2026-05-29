@@ -1,173 +1,96 @@
 # Personal Portfolio Website
 
-A modern, responsive portfolio website built with React, TypeScript, Vite, and Three.js.
-
-## Features
-
-- 🎨 Modern UI with Tailwind CSS
-- ⚛️ React 18 with TypeScript
-- 🎭 GSAP animations with ScrollTrigger
-- 🎥 Three.js 3D background scene
-- 📱 Fully responsive design
-- ♿ Accessibility features
-- 🚀 Optimized performance with lazy loading
-- 📧 Contact form with EmailJS integration
+The personal portfolio of **Duke Schnepf** — a single-page site built with React, TypeScript, and Vite, featuring an animated aurora/cosmic theme.
 
 ## Tech Stack
 
-- **Framework:** React 18 + TypeScript
-- **Build Tool:** Vite 5
-- **Styling:** Tailwind CSS
-- **3D Graphics:** Three.js + React Three Fiber
-- **Animations:** GSAP + Framer Motion
-- **Form Handling:** React Hook Form + Zod
-- **Email Service:** EmailJS
-- **State Management:** Zustand
-- **Routing:** React Router DOM
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite 7
+- **Styling:** Tailwind CSS 3
+- **Animation:** GSAP 3 (with `@gsap/react` and ScrollTrigger)
+- **Routing:** React Router DOM 7
+- **Icons:** lucide-react
+- **Class utilities:** clsx + tailwind-merge
+
+The starry background is a lightweight pure-CSS effect (no WebGL/Three.js), and the contact form opens the visitor's email client via a `mailto:` link — there is no backend or third-party email service to configure.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 20.19+ (or 22.12+, per Vite 7)
+- npm
 
 ### Installation
 
-1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/personal-website.git
-cd personal-website
-```
-
-2. Install dependencies
-```bash
+git clone https://github.com/DukeSchnepf/Personal-Website.git
+cd Personal-Website
 npm install
 ```
 
-3. Set up environment variables
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your EmailJS credentials:
-```
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
+No environment variables are required.
 
 ### Development
 
-Run the development server:
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open the printed URL (default [http://localhost:5173](http://localhost:5173)). The dev server is started with `--host`, so it's also reachable from other devices on your network.
 
-### Build
+### Build & Preview
 
-Build for production:
 ```bash
-npm run build
+npm run build     # type-check (tsc) + production build to dist/
+npm run preview   # serve the production build locally
 ```
 
-Preview the production build:
+### Other scripts
+
 ```bash
-npm run preview
+npm run lint      # ESLint over src
+npm run format    # Prettier write over src
 ```
 
 ## Project Structure
 
 ```
 src/
-├── assets/          # Images, fonts, videos
-├── components/      
-│   ├── layout/     # Navigation, Footer
-│   ├── sections/   # Hero, About, Projects, Contact
-│   └── ui/         # Reusable UI components
-├── config/         # Site configuration
-├── features/
-│   ├── animations/ # GSAP configurations
-│   └── three-scene/# Three.js components
+├── components/
+│   ├── common/     # Reusable UI (Button, Card, Badge, Input, Modal, ...)
+│   ├── effects/    # Visual effects (CSSStarField, ...)
+│   ├── features/   # Larger features (LoadingScreen)
+│   ├── layout/     # Navigation, Footer, SEO, ErrorBoundary
+│   └── sections/   # Hero, About, TechArsenal, Experience, Projects, Contact
+├── config/         # Content + theme config (see Customization below)
 ├── hooks/          # Custom React hooks
-├── pages/          # Page components
-├── services/       # API services
-├── styles/         # Global styles
-├── types/          # TypeScript type definitions
-└── utils/          # Helper functions
+├── pages/          # HomePage, NotFound
+├── styles/         # global.css
+├── types/          # TypeScript declarations
+└── utils/          # Helpers (cn, constants, ...)
 ```
 
 ## Customization
 
-### Update Personal Information
+Content is data-driven and lives in `src/config/`:
 
-Edit `src/config/site.config.ts` to update:
-- Name and title
-- Bio and description
-- Social media links
-- Navigation menu
+| File | Controls |
+| --- | --- |
+| `profile.config.ts` | Name, title, bio, tagline, pillars, stats |
+| `site.config.ts` | Site metadata, navigation, social links |
+| `projects.config.ts` | Projects / ventures |
+| `skills.config.ts` | Skills and languages |
+| `experience.config.ts` | Work history timeline |
 
-### Add Projects
-
-Edit `src/config/projects.config.ts` to add your projects:
-```typescript
-export const projects: Project[] = [
-  {
-    id: '1',
-    title: 'Your Project',
-    description: 'Project description',
-    // ... more fields
-  }
-]
-```
-
-### Customize Theme
-
-Edit `src/config/theme.config.ts` and `tailwind.config.js` to change colors, spacing, and fonts.
+Theme colors, fonts, and the fluid type scale are defined in `tailwind.config.js` (with supporting tokens in `src/config/theme.config.ts`).
 
 ## Deployment
 
-### Vercel (Recommended)
+Configured for **Vercel** via `vercel.json` (build command `npm run build`, output `dist/`, with an SPA rewrite so client-side routes resolve to `index.html`). Push to the connected branch to deploy.
 
-1. Push your code to GitHub
-2. Import the repository on [Vercel](https://vercel.com)
-3. Add environment variables in Vercel dashboard
-4. Deploy!
-
-The site will automatically deploy on every push to the main branch.
-
-### Other Platforms
-
-This site can be deployed to any static hosting service:
-- Netlify
-- GitHub Pages
-- AWS S3 + CloudFront
-- Firebase Hosting
-
-## Performance
-
-The site is optimized for performance with:
-- Code splitting and lazy loading
-- Image optimization
-- Three.js performance monitoring
-- Bundle size optimization
-
-Run Lighthouse audit to check performance scores.
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+The build output is static and can be hosted on any static host (Netlify, GitHub Pages, Cloudflare Pages, etc.).
 
 ## License
 
-MIT License - feel free to use this project for your own portfolio!
-
-## Contact
-
-For questions or suggestions, open an issue or contact via email.
-
+MIT.
