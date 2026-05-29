@@ -28,17 +28,13 @@
     "vite": "^7.1.7"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@gsap/react": "^2.1.2",
-    "@hookform/resolvers": "^5.2.2",
     "clsx": "^2.1.1",
     "gsap": "^3.13.0",
     "lucide-react": "^0.554.0",
-    "react-hook-form": "^7.65.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.4",
-    "simplex-noise": "^4.0.3",
-    "tailwind-merge": "^3.4.0",
-    "zod": "^4.1.12",
-    "zustand": "^5.0.8"
+    "tailwind-merge": "^3.4.0"
   }
 }
