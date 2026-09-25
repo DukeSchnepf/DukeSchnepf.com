@@ -7,6 +7,8 @@ import {
   Megaphone,
   Wrench,
   Calendar,
+  Brain,
+  Database,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -21,7 +23,14 @@ interface TechArsenalProps {
   id?: string;
 }
 
-type CategoryKey = 'leadership' | 'product' | 'marketing' | 'tech' | 'operations';
+type CategoryKey =
+  | 'ml'
+  | 'tech'
+  | 'data'
+  | 'leadership'
+  | 'product'
+  | 'marketing'
+  | 'operations';
 
 interface CategoryDef {
   key: CategoryKey;
@@ -34,6 +43,64 @@ interface CategoryDef {
 }
 
 const CATEGORIES: CategoryDef[] = [
+  {
+    key: 'ml',
+    label: 'Machine Learning',
+    description: 'Building and serving models that solve real problems.',
+    icon: Brain,
+    accent: 'text-aurora-violet',
+    glow: 'rgba(167, 139, 250, 0.6)',
+    skills: [
+      { name: 'PyTorch' },
+      { name: 'TensorFlow' },
+      { name: 'Scikit-learn' },
+      { name: 'CNNs' },
+      { name: 'NLP' },
+      { name: 'Reinforcement Learning' },
+      { name: 'TorchServe' },
+      { name: 'FastAPI' },
+    ],
+  },
+  {
+    key: 'tech',
+    label: 'Software Engineering',
+    description: 'Hands-on across languages and the full web stack.',
+    icon: Wrench,
+    accent: 'text-aurora-mint',
+    glow: 'rgba(94, 234, 212, 0.6)',
+    skills: [
+      { name: 'Python' },
+      { name: 'JavaScript' },
+      { name: 'SQL' },
+      { name: 'C++' },
+      { name: 'Java' },
+      { name: 'React / Vite' },
+      { name: 'Tailwind CSS' },
+      { name: 'Node.js' },
+      { name: 'Flask' },
+    ],
+  },
+  {
+    key: 'data',
+    label: 'Data & Cloud',
+    description: 'Wrangling, visualizing, and shipping data at scale.',
+    icon: Database,
+    accent: 'text-aurora-cyan',
+    glow: 'rgba(34, 211, 238, 0.6)',
+    skills: [
+      { name: 'Pandas' },
+      { name: 'NumPy' },
+      { name: 'Matplotlib' },
+      { name: 'Plotly' },
+      { name: 'D3.js' },
+      { name: 'PostgreSQL' },
+      { name: 'MongoDB' },
+      { name: 'AWS' },
+      { name: 'Docker' },
+      { name: 'Kubernetes' },
+      { name: 'Power BI / Tableau' },
+    ],
+  },
   {
     key: 'leadership',
     label: 'Leadership & Community',
@@ -80,22 +147,6 @@ const CATEGORIES: CategoryDef[] = [
       { name: 'Content Strategy' },
       { name: 'Event Marketing' },
       { name: 'Storytelling' },
-    ],
-  },
-  {
-    key: 'tech',
-    label: 'Tech & Engineering',
-    description: 'Hands-on with the stack from code to cloud.',
-    icon: Wrench,
-    accent: 'text-aurora-mint',
-    glow: 'rgba(94, 234, 212, 0.6)',
-    skills: [
-      { name: 'TypeScript / React' },
-      { name: 'Node.js' },
-      { name: 'Python' },
-      { name: 'Tailwind CSS' },
-      { name: 'IT Support' },
-      { name: 'Hardware Repair' },
     ],
   },
   {
@@ -201,7 +252,7 @@ export default function TechArsenal({ id }: TechArsenalProps) {
             What I bring to <span className="text-aurora-static">the table.</span>
           </h2>
           <p className="mt-4 text-text-secondary text-base md:text-lg leading-relaxed">
-            A blend of leadership, marketing instincts, and hands-on technical work — refined across years of running ventures and shipping events that people actually show up for.
+            Machine learning and full-stack engineering, backed by years of leadership, marketing, and operations experience from running ventures and shipping events that people actually show up for.
           </p>
         </div>
 

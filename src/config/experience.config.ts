@@ -36,8 +36,8 @@ export const experience: ExperienceItem[] = [
       'Oversee all aspects of game operations and fundraising initiatives.',
       'Collaborate with reputable charities and manage volunteer recruitment.',
       'Launch and maintain weekly social media presence.',
-      'Manage and launch RBO on Apple App Store, Google Play, and consoles.',
-      'Supervise production of touch capability and address emerging challenges.',
+      'Manage the launch of Rescue Bear Operation (RBO) on Apple App Store, Google Play, and consoles.',
+      'Supervise production of touch capability features and coordinate cross-functional teams.',
     ],
   },
   {

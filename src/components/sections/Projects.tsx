@@ -46,7 +46,7 @@ function ProjectCard({ project }: { project: Project }) {
       ? 'Currently Active'
       : project.status === 'launching'
       ? 'Launching Soon'
-      : 'Past Venture';
+      : 'Completed';
 
   return (
     <article
@@ -71,7 +71,9 @@ function ProjectCard({ project }: { project: Project }) {
               <span className={`h-1.5 w-1.5 rounded-full ${accent.bgSoft}`} style={{ background: 'currentColor' }} />
               {statusLabel}
             </span>
-            <span className="text-xs text-text-muted font-mono">{project.year}</span>
+            {project.year && (
+              <span className="text-xs text-text-muted font-mono">{project.year}</span>
+            )}
           </div>
 
           {project.link && (
@@ -190,13 +192,13 @@ function Projects({ id }: { id?: string }) {
         <div ref={headerRef} className="projects-header max-w-3xl mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-aurora-pink font-mono uppercase tracking-[0.3em] mb-4">
             <span className="h-px w-8 bg-aurora-pink/60" />
-            Ventures
+            Projects &amp; Ventures
           </div>
           <h2 className="font-display text-display-2 font-bold">
             Things I’ve built &amp; <span className="text-aurora-static">am still building.</span>
           </h2>
           <p className="mt-4 text-text-secondary text-base md:text-lg leading-relaxed">
-            A snapshot of the ventures, communities, and services I’ve founded and operated. Real outcomes, real people, real-world execution.
+            A snapshot of the software I’ve built and the ventures, communities, and services I’ve founded and operated. Real outcomes, real people, real-world execution.
           </p>
         </div>
 

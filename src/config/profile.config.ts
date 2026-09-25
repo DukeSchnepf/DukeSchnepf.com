@@ -1,11 +1,11 @@
 export const profile = {
   name: 'Duke Schnepf',
-  title: 'Tech Entrepreneur · Community Builder · Founder of Northwest Motor Club',
-  shortTitle: 'Tech Entrepreneur & Community Builder',
-  location: 'Sequim, Washington',
+  title: 'Machine Learning & Software Developer · Founder of Northwest Motor Club',
+  shortTitle: 'ML & Software Developer',
+  location: 'Seattle, Washington',
   phone: '(425) 647-7993',
   email: 'Dukeschnepf@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/duke-schnepf-48a13b133/',
+  linkedin: 'https://www.linkedin.com/in/dukeschnepf/',
   headshot: '/images/profile.png',
   resumeUrl: '/resume.pdf',
   available: true,
@@ -15,12 +15,12 @@ export const profile = {
   philosophy: 'If opportunity doesn’t knock, build a door.',
 
   overview:
-    'I’m an entrepreneurial technologist who loves turning ambitious ideas into communities, products, and experiences. From founding the Northwest Motor Club and uniting thousands of car enthusiasts, to operating game and tech ventures, I thrive where creativity meets execution — leading teams, shipping software, and building things that bring people together.',
+    'I’m a machine learning student and software developer at Bellevue College, passionate about applying AI to solve real-world problems — from reinforcement-learning traffic signals to real-time speech transcription. I’m also a Fellow in the Code/Day C2C AI Fellowship and the Mentors in Tech program. Outside the classroom I founded the Northwest Motor Club, uniting thousands of car enthusiasts, and run game and tech ventures — I thrive where creativity meets execution.',
 
   pillars: [
-    'Founder mindset — ship, learn, iterate',
-    'Community-first product thinking',
+    'Applied machine learning & AI',
     'Hands-on full-stack engineering',
+    'Founder mindset — ship, learn, iterate',
     'Operations, events, and marketing at scale',
   ],
 

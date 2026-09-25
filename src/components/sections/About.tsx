@@ -88,7 +88,7 @@ function About({ id }: { id?: string }) {
                       Currently
                     </div>
                     <div className="text-base font-medium text-white mt-1">
-                      Building NWMC, Thought Ops & more
+                      Studying ML at Bellevue College &amp; building NWMC
                     </div>
                   </div>
                 </div>

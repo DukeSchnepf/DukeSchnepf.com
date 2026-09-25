@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import gsap from 'gsap';
 import { profile } from '@/config/profile.config';
 import { siteConfig } from '@/config/site.config';
@@ -94,7 +94,7 @@ const Hero = ({ showContent = true }: HeroProps) => {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-aurora-mint" />
             </span>
             <span className="font-mono tracking-wide">
-              Available for new ventures &amp; collabs
+              Open to ML &amp; software opportunities
             </span>
           </div>
 
@@ -108,7 +108,7 @@ const Hero = ({ showContent = true }: HeroProps) => {
           <p className="hero-tagline mt-6 max-w-2xl text-lg sm:text-xl md:text-2xl text-text-secondary leading-relaxed">
             {profile.tagline}{' '}
             <span className="text-text-primary">
-              Founder, operator, and full-stack builder shipping ideas that bring people together.
+              Machine learning &amp; software developer, founder, and full-stack builder shipping ideas that bring people together.
             </span>
           </p>
 
@@ -118,7 +118,7 @@ const Hero = ({ showContent = true }: HeroProps) => {
               href="#projects"
               className="hero-cta group relative inline-flex items-center justify-center gap-2 rounded-full bg-aurora px-7 py-4 font-medium text-space-void shadow-glow-violet transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span>See what I’m building</span>
+              <span>See my projects</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 
@@ -163,6 +163,15 @@ const Hero = ({ showContent = true }: HeroProps) => {
                 className="text-text-secondary hover:text-white transition-colors"
               >
                 <Mail className="h-5 w-5" />
+              </a>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-white transition-colors"
+              >
+                <FileText className="h-5 w-5" />
+                <span>Resume</span>
               </a>
             </div>
           </div>
